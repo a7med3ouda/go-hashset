@@ -99,13 +99,13 @@ a.Retain(sets.New(1, 3, 5))                  // a remains {1, 3}
 a.Toggle(sets.New(3, 4))                    // a becomes {1, 4}
 ```
 
-| Operation | Returns a new set | Modifies receiver |
-|---|---|---|
-| Union | `Union(others ...Set[T])` | `Merge(others ...Set[T])` |
-| Intersection | `Intersect(others ...Set[T])` | `Retain(others ...Set[T])` |
-| Difference | `Difference(others ...Set[T])` | `Subtract(others ...Set[T])` |
-| Symmetric difference | `SymmetricDifference(t)` | `Toggle(t)` |
-| Predicate selection | `Filter(keep)` | `RetainFunc(keep)` / `DeleteFunc(del)` |
+| Operation            | Returns a new set              | Modifies receiver                      |
+| -------------------- | ------------------------------ | -------------------------------------- |
+| Union                | `Union(others ...Set[T])`      | `Merge(others ...Set[T])`              |
+| Intersection         | `Intersect(others ...Set[T])`  | `Retain(others ...Set[T])`             |
+| Difference           | `Difference(others ...Set[T])` | `Subtract(others ...Set[T])`           |
+| Symmetric difference | `SymmetricDifference(t)`       | `Toggle(t)`                            |
+| Predicate selection  | `Filter(keep)`                 | `RetainFunc(keep)` / `DeleteFunc(del)` |
 
 `IntersectCount` counts shared values without allocating an intersection set.
 
@@ -264,29 +264,29 @@ Callbacks passed to `Map`, `Filter`, `Partition`, `DeleteFunc`, `RetainFunc`, `C
 
 ### Package functions
 
-| Function | Description |
-|---|---|
-| `New[T](vs ...T) Set[T]` | Create a set from values. |
-| `Collect[T](seq iter.Seq[T]) Set[T]` | Create a set from an iterator. |
-| `Map[T, U](s Set[T], f func(T) U) Set[U]` | Transform values into a new set. |
-| `Sorted[T](s Set[T]) []T` | Return ordered values for `cmp.Ordered` types. |
-| `SortedFunc[T](s Set[T], compare func(T, T) int) []T` | Return values sorted by a comparator. |
+| Function                                              | Description                                    |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| `New[T](vs ...T) Set[T]`                              | Create a set from values.                      |
+| `Collect[T](seq iter.Seq[T]) Set[T]`                  | Create a set from an iterator.                 |
+| `Map[T, U](s Set[T], f func(T) U) Set[U]`             | Transform values into a new set.               |
+| `Sorted[T](s Set[T]) []T`                             | Return ordered values for `cmp.Ordered` types. |
+| `SortedFunc[T](s Set[T], compare func(T, T) int) []T` | Return values sorted by a comparator.          |
 
 ### Set methods
 
-| Category | Methods |
-|---|---|
-| Size and state | `Len`, `IsEmpty` |
-| Add and remove | `Add`, `AddSeq`, `Delete`, `DeleteSeq`, `DeleteFunc`, `RetainFunc` |
-| Retrieve | `Pop`, `Peek`, `Find` |
-| Membership | `Contains`, `ContainsFunc`, `ContainsAll`, `ContainsAny`, `ContainsAllSeq`, `ContainsAnySeq` |
-| Predicates and iteration | `EveryFunc`, `CountFunc`, `All` |
-| Copy and comparison | `Clone`, `Equal` |
-| Relations | `SubsetOf`, `ProperSubsetOf`, `SupersetOf`, `ProperSupersetOf`, `Overlaps`, `Disjoint` |
-| Set algebra | `Union`, `Intersect`, `IntersectCount`, `Difference`, `SymmetricDifference` |
-| In-place algebra | `Merge`, `Subtract`, `Retain`, `RetainSeq`, `Toggle` |
-| Selection | `Filter`, `Partition` |
-| Formatting and encoding | `String`, `MarshalJSON`, `UnmarshalJSON` |
+| Category                 | Methods                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Size and state           | `Len`, `IsEmpty`                                                                             |
+| Add and remove           | `Add`, `AddSeq`, `Delete`, `DeleteSeq`, `DeleteFunc`, `RetainFunc`                           |
+| Retrieve                 | `Pop`, `Peek`, `Find`                                                                        |
+| Membership               | `Contains`, `ContainsFunc`, `ContainsAll`, `ContainsAny`, `ContainsAllSeq`, `ContainsAnySeq` |
+| Predicates and iteration | `EveryFunc`, `CountFunc`, `All`                                                              |
+| Copy and comparison      | `Clone`, `Equal`                                                                             |
+| Relations                | `SubsetOf`, `ProperSubsetOf`, `SupersetOf`, `ProperSupersetOf`, `Overlaps`, `Disjoint`       |
+| Set algebra              | `Union`, `Intersect`, `IntersectCount`, `Difference`, `SymmetricDifference`                  |
+| In-place algebra         | `Merge`, `Subtract`, `Retain`, `RetainSeq`, `Toggle`                                         |
+| Selection                | `Filter`, `Partition`                                                                        |
+| Formatting and encoding  | `String`, `MarshalJSON`, `UnmarshalJSON`                                                     |
 
 See the [Go package documentation](https://pkg.go.dev/github.com/a7med3ouda/go-hashset) for complete signatures and examples.
 
@@ -308,4 +308,6 @@ go test -bench=. -benchmem ./...
 
 ## License
 
-No license has been selected for this repository yet. Add a `LICENSE` file before publishing if you intend to grant others permission to use, modify, and redistribute the project. Do not assume that making a repository public automatically grants those permissions.
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Ahmed Ouda
